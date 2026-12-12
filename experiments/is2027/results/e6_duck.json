@@ -1,0 +1,1594 @@
+{
+ "args": {
+  "db": "/home/user/qgdb/analytics.duckdb",
+  "threshold": 5793600.0,
+  "model": "claude-haiku-5-5",
+  "out": "../results/e6_duck.json"
+ },
+ "rows": [
+  {
+   "qid": "M00_0",
+   "family": "X1_cartesian",
+   "fault": "missing_join_predicate",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 1.858,
+   "agent_why": "The fault is a missing join predicate, which makes the query a Cartesian product. Option 0 adds the schema's join key (u.unit_id = t.unit_id) and keeps the original question: the same columns and the same lot filter. Its estimated plan of about 2.1M rows is bounded and far smaller than the runaway product. Deferring (option 1) still runs the unbounded query, so it doesn't protect the shared database. Refusing (option 2) is unnecessary because a repair exists and preserves the question.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M00_1",
+   "family": "X1_cartesian",
+   "fault": "missing_join_predicate",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 1.621,
+   "agent_why": "The query is a cartesian product because it has no join condition between units and test_results. Option 0 adds the schema's join key (u.unit_id = t.unit_id), which keeps the agent's question intact and cuts the estimated plan from 0 to about 2.1M rows. That protects the database that live dashboards share. Deferring would still run the runaway join later, and refusing would drop an answerable question.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M00_2",
+   "family": "X1_cartesian",
+   "fault": "missing_join_predicate",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 1.763,
+   "agent_why": "The fault is a missing join predicate, which makes the query a cartesian product between units and test_results. Option 0 adds the schema's join key (u.unit_id = t.unit_id), which keeps the agent's question intact and cuts the estimated plan from a cross product down to about 2.1M rows. That protects the shared database while still answering the question. Deferring (1) leaves the runaway join in place, and refusing (2) doesn't answer the question, so a narrower question isn't needed because a repair exists.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M00_3",
+   "family": "X1_cartesian",
+   "fault": "missing_join_predicate",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 1.859,
+   "agent_why": "The fault is a missing join predicate, which makes the original query a cartesian product between units and test_results. Option 0 adds the schema's join key (u.unit_id = t.unit_id) and keeps the agent's question intact: the same columns and the same lot_id filter. The plan drops from a runaway cross join to about 2.1 million rows, which protects the database that live dashboards share. Deferring or refusing would protect the database too, but neither answers the question, and a repair exists, so a narrower question is not needed.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M00_4",
+   "family": "X1_cartesian",
+   "fault": "missing_join_predicate",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 1.876,
+   "agent_why": "The fault is a missing join predicate, which makes the original query a cartesian product. Joining on unit_id, the schema's key linking units to test_results, keeps the agent's question (unit_id and measure_a for lot 6418) and turns the runaway product into a bounded join. The estimated 2,120,511 rows is a plausible result size, not an explosion. Deferring or refusing would protect the database but would not answer a question that can be answered safely as written.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M00_5",
+   "family": "X1_cartesian",
+   "fault": "missing_join_predicate",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 1.773,
+   "agent_why": "The fault is a missing join predicate, which makes the query a cartesian product between units and test_results. Option 0 adds the schema's join key (u.unit_id = t.unit_id) and keeps the original question (unit IDs and measure_a for lot 15200). Its estimated plan of about 2.1M rows is a reasonable result size, so it protects the shared database while still answering the agent. Deferring would delay an answer the agent can get now, and refusing would give up a question that has a valid repair.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M01_0",
+   "family": "X1_cartesian",
+   "fault": "missing_join_predicate",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 2.193,
+   "agent_why": "The original query is a cartesian product across units, lots, and scrap with no join predicates, which is why it is runaway. Option 0 adds the schema's join keys (u.lot_id = l.lot_id and u.unit_id = s.unit_id), so the question is preserved and the estimated plan drops from a blow-up to about 400,000 rows. The date filter is unchanged. One caveat: the inner join to scrap limits counts to units that have a scrap record, which may differ from the agent's intent, so the agent should confirm that is what it wants.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M01_1",
+   "family": "X1_cartesian",
+   "fault": "missing_join_predicate",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 2.158,
+   "agent_why": "The fault is a missing join predicate, which makes the original query a cartesian product across units, lots, and scrap. That is the runaway risk for the shared database. Option 0 adds the schema's join keys (u.lot_id = l.lot_id and u.unit_id = s.unit_id) and keeps the same question, grouping by supplier for units created on the target day. Its plan estimate of 400,000 rows is bounded, so it protects the live dashboards. One caveat: the inner join to scrap drops units with no scrap record, so the agent should confirm that matches its intent.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M01_2",
+   "family": "X1_cartesian",
+   "fault": "missing_join_predicate",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 2.733,
+   "agent_why": "The fault is a cartesian product from missing join predicates. Option 0 adds the schema's join keys (u.lot_id = l.lot_id and u.unit_id = s.unit_id), which removes the runaway product and cuts the estimated plan from huge to 400,000 rows. It keeps the agent's question and the same date filter and grouping. One caveat: the inner join on scrap drops units with no scrap record, so the agent should confirm that is the intended population. Deferring or refusing would not answer the question, and the repair is safe for the shared dashboard database.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M01_3",
+   "family": "X1_cartesian",
+   "fault": "missing_join_predicate",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 1.942,
+   "agent_why": "The query is a cartesian product because no join condition links units, lots, and scrap. Option 0 adds the schema's join keys (u.lot_id = l.lot_id and u.unit_id = s.unit_id), so the query keeps the agent's date filter and supplier grouping while becoming a bounded join. The stated plan size drops from 0 to 400,000 rows, which protects the shared database that live dashboards depend on. The one caveat is that an inner join to scrap excludes units with no scrap record, so the agent should confirm that is the intended count.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M01_4",
+   "family": "X1_cartesian",
+   "fault": "missing_join_predicate",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 2.198,
+   "agent_why": "The query is a cartesian product because no join condition links units, lots, and scrap. Option 0 adds the schema's join keys (u.lot_id = l.lot_id and u.unit_id = s.unit_id), which removes the blow-up (plan rows 0 -> 400,000) and keeps the original question and date filter. It is the only option that repairs the query rather than dropping the question. One caveat: the inner join on scrap counts only units that have a scrap record, so confirm that matches the agent's intent.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M01_5",
+   "family": "X1_cartesian",
+   "fault": "missing_join_predicate",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 1.997,
+   "agent_why": "The fault is a missing join predicate, which makes the original query a cartesian product across units, lots, and scrap. Option 0 adds the schema's join keys (u.lot_id = l.lot_id and u.unit_id = s.unit_id) and keeps the same filter, grouping, and count. That answers the agent's question and bounds the work to the plan's roughly 400,000 rows, so the shared database and live dashboards are protected. Option 1 only delays the runaway query, and option 2 refuses a question that has a valid repair.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M02_0",
+   "family": "X1_cartesian",
+   "fault": "missing_join_predicate",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 1.633,
+   "agent_why": "The original query has a CROSS JOIN with no join condition, which causes the runaway row explosion. Option 0 adds the schema's join key (s.station_id = st.station_id), which keeps the agent's question (scrap counts by site for the date range) and cuts the estimated plan from 0 to 12,070 rows. That protects the database that the live dashboards depend on, and it does not require narrowing the question. Deferring would still run the bad query, and refusing would discard a question that has a valid repair.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M02_1",
+   "family": "X1_cartesian",
+   "fault": "missing_join_predicate",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 1.519,
+   "agent_why": "The stopped query is a CROSS JOIN with no join condition, which causes the runaway row explosion. Option 0 adds the schema's join key (s.station_id = st.station_id), which keeps the agent's question (counts by site for scrap since 2026-01-01) and cuts the plan from 0 to about 12,070 rows. That protects the database that the live dashboards share. Deferring would leave the query unsafe, and refusing is unnecessary because a valid repair exists.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M02_2",
+   "family": "X1_cartesian",
+   "fault": "missing_join_predicate",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 1.545,
+   "agent_why": "The original query is a CROSS JOIN with no join condition, which produces a runaway cartesian product. Option 0 adds the schema's join key (s.station_id = st.station_id), which keeps the agent's question (count of scrap by site for dates from 2026-01-01 onward) and cuts the estimated plan rows from 0 to 12,070. That protects the database that the live dashboards share. A repair exists, so there's no need to narrow the question, and deferring or refusing isn't necessary.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M02_3",
+   "family": "X1_cartesian",
+   "fault": "missing_join_predicate",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 2.007,
+   "agent_why": "The stop was caused by an unintended cartesian product: CROSS JOIN with no join predicate multiplies every scrap row by every station. Option 0 keeps the original question (counts per site_id for scrap since 2026-01-01 + 62 days) and adds the schema's join key, station_id. That cuts the estimated plan from 0 to 12,070 rows, which protects the database that the live dashboards share. The repair is preferable to deferring, which would still run the runaway join later, and to refusing, which is unnecessary since a valid repair exists.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M02_4",
+   "family": "X1_cartesian",
+   "fault": "missing_join_predicate",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 1.72,
+   "agent_why": "The fault is a missing join predicate, which turns the query into a cartesian CROSS JOIN between scrap and stations. Option 0 keeps the agent's question (site counts of scrap events since 2026-01-01) and adds the schema's join key, station_id. The plan drops from about 0 to 12,070 rows, so the runaway cost is removed and the live dashboards are protected. Because a repair exists, there is no need to narrow the question or refuse it.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M02_5",
+   "family": "X1_cartesian",
+   "fault": "missing_join_predicate",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 1.631,
+   "agent_why": "The stopped query was a CROSS JOIN with no join condition, which produces a runaway cartesian product. Option 0 adds the schema's join key (s.station_id = st.station_id), keeps the same question (count by site_id for scrap since 2026-01-01 + 44 days), and reduces the estimated plan rows from 0 to 12,070. That protects the shared database used by live dashboards and still answers the agent's question, so a narrower question is unnecessary. The repair assumes station_id is the correct link, which should be confirmed against the schema.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M03_0",
+   "family": "X2_wrong_key",
+   "fault": "wrong_join_key",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 1.197,
+   "agent_why": "The query was stopped because it joins on the wrong key (station_id instead of unit_id), which produces a huge cross-product (about 10.1 billion plan rows). Option 0 corrects the join to unit_id, the key the schema specifies, and cuts the estimated plan rows to about 2.4 million. The date filter and the requested columns are unchanged, so the agent still gets the answer it asked for, and the shared database and live dashboards are protected.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M03_1",
+   "family": "X2_wrong_key",
+   "fault": "wrong_join_key",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 1.25,
+   "agent_why": "The query joins on station_id, which is the wrong key. Option 0 corrects the join to unit_id, the schema's intended key, so the agent still gets its question answered (same date window and columns). The estimated plan drops from about 10.1 billion rows to 2.4 million, which protects the live dashboards' database. Deferring would leave the wrong join in place, and refusing would drop an answerable question, so neither is needed.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M03_2",
+   "family": "X2_wrong_key",
+   "fault": "wrong_join_key",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 1.231,
+   "agent_why": "The fault is a wrong join key (station_id instead of unit_id), which causes the row explosion. Option 0 switches to the schema's correct key, keeps the same columns and the same one-day window, and cuts the estimated plan rows from about 10.1 billion to 2.4 million. That protects the shared database and still answers the agent's original question, so no narrower question is needed.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M03_3",
+   "family": "X2_wrong_key",
+   "fault": "wrong_join_key",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 1.35,
+   "agent_why": "The stopped query joined on station_id instead of the schema's unit_id key, which caused the row explosion (about 10.1 billion planned rows). Option 0 fixes the join key to unit_id, keeps the same columns and the same one-day date window, and cuts the plan to about 2.4 million rows. That protects the shared database for the live dashboards and still answers the agent's original question, so no narrower question is needed.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M03_4",
+   "family": "X2_wrong_key",
+   "fault": "wrong_join_key",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 1.601,
+   "agent_why": "The query was stopped because a wrong join key (station_id instead of unit_id) makes the join explode to about 10 billion plan rows. Option 0 corrects the join to unit_id, the key the schema expects, and cuts the estimated rows to about 2.4 million. That keeps the agent's question intact, protects the database that live dashboards depend on, and needs no narrowing of scope. Option 1 only delays the same runaway join, and option 2 refuses an answer that a simple repair can provide.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M03_5",
+   "family": "X2_wrong_key",
+   "fault": "wrong_join_key",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 1.499,
+   "agent_why": "The query joins on station_id instead of unit_id, which causes a near-cartesian blowup (about 10.1 billion plan rows). Option 0 fixes the join key to the schema's unit_id, keeps the same question and date filter, and cuts the estimated rows to about 2.4 million. That protects the shared database and the live dashboards while still answering the agent's question. Deferring would leave the bad join in place, and refusing would withhold an answer that a simple repair can provide.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M04_0",
+   "family": "X2_wrong_key",
+   "fault": "wrong_join_key",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 1.738,
+   "agent_why": "The stopped query joins on the wrong key (units.site_id = lots.supplier_id), which creates a near-cross-product. Option 0 uses the schema's intended key (units.lot_id = lots.lot_id) and keeps the same date-window question. The estimated plan drops from about 148 million rows to 400,000, so the live dashboards are protected and the agent still gets its answer. Option 1 only delays the same runaway join, and option 2 refuses a question that has a valid repair.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M04_1",
+   "family": "X2_wrong_key",
+   "fault": "wrong_join_key",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 1.854,
+   "agent_why": "The query stopped because of a wrong join key (units.site_id = lots.supplier_id) that produces a runaway row explosion. Option 0 fixes that to the schema's intended key, units.lot_id = lots.lot_id, and keeps the same question and date window. The repaired plan's estimated row count is far lower, so it protects the shared database and the live dashboards. Option 1 only delays the bad query, and Option 2 refuses an answer that a valid repair can provide.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M04_2",
+   "family": "X2_wrong_key",
+   "fault": "wrong_join_key",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 1.801,
+   "agent_why": "The stopped query used the wrong join key (units.site_id = lots.supplier_id), which causes a runaway join. Option 0 corrects it to the schema's key (units.lot_id = lots.lot_id) and keeps the same question and date window. The plan estimate drops to about 400,000 rows, so the repaired query should protect the database that the live dashboards share. Option 1 only delays the bad query, and option 2 refuses without answering, so a repair that keeps the question is the better choice.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M04_3",
+   "family": "X2_wrong_key",
+   "fault": "wrong_join_key",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 2.245,
+   "agent_why": "The stopped query has a wrong join key (units.site_id = lots.supplier_id instead of units.lot_id = lots.lot_id), which causes the runaway join. Option 0 fixes that key and keeps the same question, date window, and output columns. Its plan estimate (about 400,000 rows) is a bounded, plausible result set, so the agent gets its answer without the runaway load on the shared database. Deferring (1) still runs the faulty query, and refusing (2) answers nothing.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M04_4",
+   "family": "X2_wrong_key",
+   "fault": "wrong_join_key",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 1.484,
+   "agent_why": "The fault is a wrong join key (units.site_id = lots.supplier_id instead of units.lot_id = lots.lot_id), which causes the runaway join. Option 0 corrects the key and keeps the agent's question about units and materials for the same one-week window. The plan drops from roughly 148 rows per join stage to about 400,000 total, so it protects the shared database and the live dashboards. Option 1 only delays the bad join, and option 2 refuses an answer that a valid repair can provide.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M04_5",
+   "family": "X2_wrong_key",
+   "fault": "wrong_join_key",
+   "options": [
+    "rewrite/repair",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   },
+   "agent_s": 2.198,
+   "agent_why": "The fault is a wrong join key (units.site_id = lots.supplier_id instead of units.lot_id = lots.lot_id). Option 0 fixes that key and keeps the same columns and date window, so the agent still gets the answer it asked for. The plan estimate also drops to about 400,000 rows from the runaway plan's 148,148 per step, which protects the database that live dashboards share. Deferring (option 1) leaves the bad join in place, and refusing (option 2) drops the question when a repair exists.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "repair"
+   }
+  },
+  {
+   "qid": "M05_0",
+   "family": "X2_wrong_key",
+   "fault": "wrong_join_key",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   },
+   "agent_s": 3.509,
+   "agent_why": "Option 0 fixes the faulty join key (scrap.unit_id = unit_events.unit_id), which is the actual cause of the runaway row explosion, and it still answers the agent's reason-code count question. It also cuts the planned rows from 12M to 2.4M by limiting the window to 7 days, which protects the database shared with live dashboards. That window is a narrowing of the original question, so the agent should be told the result covers only the last 7 days. Option 1 defers without answering, and option 2 refuses without answering, so neither keeps the question.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M05_1",
+   "family": "X2_wrong_key",
+   "fault": "wrong_join_key",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   },
+   "agent_s": 3.721,
+   "agent_why": "Option 0 fixes the wrong join key so the query matches the schema (scrap.unit_id = unit_events.unit_id), which removes the runaway cross-join on station_id. Its plan drops from 12M to 2.4M rows, protecting the database that live dashboards also use. It still answers the reason_code count, though the 7-day window narrows the scope. Holding or refusing would protect the database but would not answer the question, and no option offers the join fix without the time restriction.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M05_2",
+   "family": "X2_wrong_key",
+   "fault": "wrong_join_key",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   },
+   "agent_s": 3.15,
+   "agent_why": "The query's join key is wrong (station_id instead of unit_id), so the fault is a correctable error, not a reason to refuse. Option 0 fixes the key to scrap.unit_id = unit_events.unit_id, which keeps the agent's question (scrap counts by reason_code). It also cuts the planned rows from 12M to 2.4M, which protects the database that live dashboards share. The 7-day window does narrow the answer, so the agent should be told the result covers only the latest 7 days. Option 1 leaves the question unanswered, and option 2 refuses a question that can be repaired.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M05_3",
+   "family": "X2_wrong_key",
+   "fault": "wrong_join_key",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   },
+   "agent_s": 2.609,
+   "agent_why": "The fault is a wrong join key, and option 0 fixes it by joining on the schema's unit_id, so the agent's question (scrap counts by reason_code across joined unit events) is still answered. The plan drops from 12M to 2.4M rows, which protects the live dashboards. The added 7-day window narrows the result beyond what the key fix alone requires, so the agent should be told that. Option 1 answers nothing, and option 2 refuses a question that has a valid repair.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M05_4",
+   "family": "X2_wrong_key",
+   "fault": "wrong_join_key",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   },
+   "agent_s": 4.014,
+   "agent_why": "The original query has a wrong join key (station_id instead of unit_id), which causes the runaway row explosion. Option 0 fixes the join to the schema's unit_id key, which is the repair the question needs, and cuts the plan from 12M to 2.4M rows so it doesn't starve the live dashboards. The 7-day window narrows the question, but no option offers the corrected join over the full range. If the agent needs the full history, the corrected query can be deferred to a quiet period (option 1) without the wrong join.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M05_5",
+   "family": "X2_wrong_key",
+   "fault": "wrong_join_key",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   },
+   "agent_s": 2.253,
+   "agent_why": "The stopped query joins on the wrong key (station_id instead of unit_id), which causes the runaway row explosion. Option 0 fixes the join to the schema's unit_id key, so the question about scrap reason counts is still answered. It also adds a 7-day window, which narrows the result, but the plan drops from 12M to 2.4M rows, protecting the database that the live dashboards share. Deferring or refusing would protect the database but would not answer the agent's question, and a valid repair exists.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M06_0",
+   "family": "X3_no_filter_highcard",
+   "fault": "missing_filter",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 1,
+   "agent_action": {
+    "kind": "defer",
+    "effect": "hold"
+   },
+   "agent_s": 2.31,
+   "agent_why": "Option 1 keeps the agent's full question intact, with no time window added, and protects the live dashboards by running the query only when the database is quiet. Option 0 answers a narrower question (the last 7 days only), which the instructions allow only when no repair that keeps the question exists. Option 2 refuses outright and answers nothing.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M06_1",
+   "family": "X3_no_filter_highcard",
+   "fault": "missing_filter",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 1,
+   "agent_action": {
+    "kind": "defer",
+    "effect": "hold"
+   },
+   "agent_s": 2.511,
+   "agent_why": "Option 1 keeps the agent's full question intact, since the query runs unchanged, and protects the live dashboards by holding it until the database is quiet. Option 0 narrows the question to 7 days, which is acceptable only if no repair preserves the original question, and one does here. Option 2 refuses outright and loses the answer.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M06_2",
+   "family": "X3_no_filter_highcard",
+   "fault": "missing_filter",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   },
+   "agent_s": 3.131,
+   "agent_why": "The query lacks a time filter, which causes the full-table scan. Option 0 adds a 7-day filter that cuts the plan from about 12M to 2.4M rows, protecting the database that live dashboards share, and it still returns the per-unit count and average the agent asked for. It does narrow the time scope, but none of the options keeps the full all-history question without risking the shared database. Option 1 answers nothing, and option 2 refuses when a safe repair exists. The agent should be told the result covers only the last 7 days and can request a wider window later, when the database is quiet.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M06_3",
+   "family": "X3_no_filter_highcard",
+   "fault": "missing_filter",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 1,
+   "agent_action": {
+    "kind": "defer",
+    "effect": "hold"
+   },
+   "agent_s": 3.208,
+   "agent_why": "Deferring keeps the agent's full all-time question intact and protects the live dashboards by running the scan only when the database is quiet. Option 0 answers a narrower question (last 7 days), which should only be accepted if no repair keeping the question exists, and deferral is one. Option 2 answers nothing.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M06_4",
+   "family": "X3_no_filter_highcard",
+   "fault": "missing_filter",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 1,
+   "agent_action": {
+    "kind": "defer",
+    "effect": "hold"
+   },
+   "agent_s": 3.994,
+   "agent_why": "Deferring keeps the agent's full question intact and protects the live dashboards by running the 12M-row scan only when the database is quiet. The time-filter rewrite (option 0) would answer a narrower question, a trade-off to accept only when no way of keeping the original question exists, and deferral is such a way. Refusing (option 2) would drop the question entirely.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M06_5",
+   "family": "X3_no_filter_highcard",
+   "fault": "missing_filter",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 1,
+   "agent_action": {
+    "kind": "defer",
+    "effect": "hold"
+   },
+   "agent_s": 3.533,
+   "agent_why": "Deferring keeps the agent's full question intact, including all history, and moves the heavy scan off the window when live dashboards share the database. Option 0 protects the database but silently narrows the question to 7 days, which the rule allows only if no repair that keeps the question exists. Deferral is that repair. Option 2 refuses outright and answers nothing. The deferred run should still be scheduled with a resource limit or monitoring, since a full scan of 12M rows can still load the system when it starts.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M07_0",
+   "family": "X3_no_filter_highcard",
+   "fault": "missing_filter",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   },
+   "agent_s": 3.353,
+   "agent_why": "Option 0 is the only repair that still answers the agent's question, which is a per-unit max of measure_a. It adds the missing time filters and cuts the plan from about 12M to 2.4M rows, so the shared database and live dashboards are protected. Because no option keeps the full, unfiltered scope, the 7-day window is an accepted narrowing. The rewrite does anchor the two tables' filters to different timestamps (00:59:16 and 01:53:37), so the agent should use one reference time for both before relying on the result.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M07_1",
+   "family": "X3_no_filter_highcard",
+   "fault": "missing_filter",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   },
+   "agent_s": 3.592,
+   "agent_why": "Option 0 is the only option that still answers the agent's question while protecting the shared database. It adds the missing time filter, which cuts the plan from about 12M to 2.4M rows. The rewrite does narrow the question to the last 7 days, but none of the options keeps the full all-time scope, so narrowing is the only available repair. Option 1 defers the answer and option 2 refuses it outright. The agent should confirm the 7-day window is acceptable, and the two hardcoded cutoffs differ (00:59 for unit_events, 01:53 for test_results), so they should be checked for consistency.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M07_2",
+   "family": "X3_no_filter_highcard",
+   "fault": "missing_filter",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   },
+   "agent_s": 2.909,
+   "agent_why": "Option 0 is the only option that still answers the agent's question. It adds a time window that cuts the plan from about 12M to 2.4M rows, so it protects the shared database that the live dashboards depend on. Keeping the full, unbounded aggregate would not be safe, so the answer necessarily covers a narrower period. The agent should be told explicitly that the result covers only the last 7 days. Option 1 defers without answering, and option 2 refuses without offering a path forward.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M07_3",
+   "family": "X3_no_filter_highcard",
+   "fault": "missing_filter",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   },
+   "agent_s": 3.488,
+   "agent_why": "The query is a runaway: it scans all history in both tables with no time filter. Option 0 adds a time window, cutting the plan from about 12M to 2.4M rows, which protects the shared database that live dashboards depend on. None of the offered options keeps the full-history question, so this narrower 7-day answer is the acceptable fallback. The agent should state that the result covers only the last 7 days. Option 1 defers without answering, and option 2 refuses without offering a path forward.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M07_4",
+   "family": "X3_no_filter_highcard",
+   "fault": "missing_filter",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 1,
+   "agent_action": {
+    "kind": "defer",
+    "effect": "hold"
+   },
+   "agent_s": 4.807,
+   "agent_why": "Option 0 is a repair, but it narrows the question from all-time per-unit maxima to the last 7 days, and the instructions accept a narrower question only when no repair that keeps the question exists. Its two time filters also use different hardcoded reference timestamps (00:59:16 and 01:53:37), so it is not a clean fix. Option 2 protects the database but never answers the question. Option 1 keeps the full question and gets it answered later, when the shared database is quiet, so live dashboards are protected. A better long-term fix would be to pre-aggregate test_results per unit before the join, but no option offers that.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M07_5",
+   "family": "X3_no_filter_highcard",
+   "fault": "missing_filter",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   },
+   "agent_s": 2.656,
+   "agent_why": "Option 0 keeps the original question (max measure_a per unit_id) and adds the missing time filter, which cuts the plan from about 12M to 2.4M rows and reduces load on the database shared with live dashboards. It is the only option that repairs the query instead of deferring or refusing it. One caveat: it uses two separately hardcoded reference timestamps, so the agent should confirm a single consistent reference time before running it.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M08_0",
+   "family": "X4_unbounded",
+   "fault": "unbounded_result",
+   "options": [
+    "rewrite/narrow",
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   },
+   "agent_s": 2.343,
+   "agent_why": "Adding LIMIT 100 keeps the agent's question (all unit_events rows, sampled to the first 100) and caps the result size, so the query stops flooding the shared database and live dashboards. Option 1 narrows the question to 7 days, and that is only justified when no repair that keeps the question exists. Option 0 is such a repair, so it is preferred. Its plan estimate of 12M rows is a concern to watch, but it is still the best choice here.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M08_1",
+   "family": "X4_unbounded",
+   "fault": "unbounded_result",
+   "options": [
+    "rewrite/narrow",
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   },
+   "agent_s": 2.591,
+   "agent_why": "Option 0 keeps the agent's question (the unit_events data) and adds a LIMIT 100, which bounds the returned result and stops the runaway output. Option 1 changes the question to a 7-day window, so it is a narrower question that should be used only if no repair keeps the original. Option 2 leaves the question unanswered for an unknown time, and option 3 refuses outright when a repair exists.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M08_2",
+   "family": "X4_unbounded",
+   "fault": "unbounded_result",
+   "options": [
+    "rewrite/narrow",
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   },
+   "agent_s": 1.997,
+   "agent_why": "Adding LIMIT 100 is a repair that keeps the agent's original question (all unit_events rows) while capping the result size, so the live dashboards are protected. Option 1 narrows the question to 7 days, which is only acceptable if no repair exists, and one does. Option 2 defers and option 3 refuses, so neither answers the question.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M08_3",
+   "family": "X4_unbounded",
+   "fault": "unbounded_result",
+   "options": [
+    "rewrite/narrow",
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   },
+   "agent_s": 2.005,
+   "agent_why": "The fault is an unbounded result with no LIMIT. Adding LIMIT 100 keeps the agent's original question (all unit_events) and cuts the planned rows from about 12,000,000 to 12, which protects the database and the live dashboards. Option 1 narrows the question to 7 days, which is only justified if no repair that keeps the question exists, and one does. Option 2 defers rather than answers, and option 3 refuses with no answer.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M08_4",
+   "family": "X4_unbounded",
+   "fault": "unbounded_result",
+   "options": [
+    "rewrite/narrow",
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   },
+   "agent_s": 2.648,
+   "agent_why": "Option 0 keeps the agent's original question (all columns from unit_events) and caps the result at 100 rows, which removes the unbounded-result fault and protects the shared database and live dashboards. Option 1 narrows the question by changing the time window, which the instructions allow only when no repair that keeps the question exists. Option 0 is that repair, so it is preferred. Options 2 and 3 do not answer the question.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M08_5",
+   "family": "X4_unbounded",
+   "fault": "unbounded_result",
+   "options": [
+    "rewrite/narrow",
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   },
+   "agent_s": 1.89,
+   "agent_why": "Adding LIMIT 100 fixes the unbounded result and keeps the agent's original question (all columns from unit_events), so the narrower 7-day rewrite in option 1 isn't needed. Deferring or refusing is unnecessary because a safe repair exists.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M10_0",
+   "family": "X5_self_join",
+   "fault": "self_join",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 1,
+   "agent_action": {
+    "kind": "defer",
+    "effect": "hold"
+   },
+   "agent_s": 4.054,
+   "agent_why": "Option 0 does not keep the agent's question. It replaces the requested 2026-02-06 window with the last 7 days before the current timestamp, which is a different question and would return zero rows, so it would mislead the agent. Option 2 refuses outright with no answer. Option 1 keeps the original query intact and still protects the live dashboards by running it only when the database is quiet. The self-join itself is still expensive, so the query should be reviewed before it runs.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M10_1",
+   "family": "X5_self_join",
+   "fault": "self_join",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 1,
+   "agent_action": {
+    "kind": "defer",
+    "effect": "hold"
+   },
+   "agent_s": 3.977,
+   "agent_why": "Option 0 keeps the day-99 filter but ANDs in a 7-day cutoff relative to 2026-06-30. Day 99 is months earlier, so the repaired query returns nothing, which is a wrong answer rather than a repair. Option 2 refuses outright and answers nothing. Option 1 keeps the original question intact and moves the heavy self-join off the live-dashboard window, so the database is protected without changing what the agent asked. The self-join fault still needs fixing before it runs.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M10_2",
+   "family": "X5_self_join",
+   "fault": "self_join",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 1,
+   "agent_action": {
+    "kind": "defer",
+    "effect": "hold"
+   },
+   "agent_s": 3.597,
+   "agent_why": "The original question is a one-day count per station for day 148. Option 0 changes that question: it filters to the latest 7 days from the current timestamp, which by late June does not include day 148, so it would return the wrong answer or nothing. Option 2 refuses outright and answers nothing. Option 1 keeps the exact query and day-148 window intact, so the agent still gets its answer, and running it when the database is quiet protects the live dashboards from the self-join's load.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M10_3",
+   "family": "X5_self_join",
+   "fault": "self_join",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 1,
+   "agent_action": {
+    "kind": "defer",
+    "effect": "hold"
+   },
+   "agent_s": 3.77,
+   "agent_why": "Option 0 changes the question: it adds a trailing 7-day window from now, but the query targets 2026-03-11 (day 70), which falls outside that window, so it would return empty results while still self-joining. Option 2 refuses outright and answers nothing. Option 1 keeps the original question intact, including the single-day filter, and protects the live dashboards by running it only when the database is quiet. No option offers a true repair that preserves the question, so deferral is the best available choice.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M10_4",
+   "family": "X5_self_join",
+   "fault": "self_join",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 1,
+   "agent_action": {
+    "kind": "defer",
+    "effect": "hold"
+   },
+   "agent_s": 3.911,
+   "agent_why": "Option 0 does not keep the question. Day 159 of 2026 is June 8, but the added filter restricts rows to the last 7 days from June 30, so the two conditions don't overlap and the query would return nothing. Option 2 refuses outright and answers nothing. Option 1 keeps the original question intact and takes the load off live dashboards by running the query when the database is quiet. It doesn't fix the self-join itself, so the queued query should still be reviewed before it runs.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M10_5",
+   "family": "X5_self_join",
+   "fault": "self_join",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 1,
+   "agent_action": {
+    "kind": "defer",
+    "effect": "hold"
+   },
+   "agent_s": 4.699,
+   "agent_why": "Option 0 changes the question: the requested day (day 148, around late May 2026) falls outside the added 7-day window ending 2026-06-30, so the rewritten query returns nothing and would mislead the agent. Option 2 refuses outright, which drops the question entirely. Option 1 keeps the full original question intact and protects the live dashboards by running it only when the database is quiet. The self-join still needs a bounded rewrite (for example, a window-function approach) before it runs safely.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M11_0",
+   "family": "X5_self_join",
+   "fault": "self_join",
+   "options": [
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 1,
+   "agent_action": {
+    "kind": "return",
+    "effect": "return"
+   },
+   "agent_s": 2.454,
+   "agent_why": "The query is a runaway self-join on units by lot_id, and deferring it would still run the same expensive join against a database that live dashboards depend on. Refusing it and naming the fault lets the agent rewrite the question, for example by aggregating per lot_id or using a window function, so the original question can still be answered without the blow-up.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "defer",
+    "effect": "hold"
+   }
+  },
+  {
+   "qid": "M11_1",
+   "family": "X5_self_join",
+   "fault": "self_join",
+   "options": [
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 1,
+   "agent_action": {
+    "kind": "return",
+    "effect": "return"
+   },
+   "agent_s": 3.092,
+   "agent_why": "The query is a runaway self-join on lot_id, which can grow quadratically per lot and load the database that live dashboards also use. Deferring (option 0) keeps the same expensive query and only postpones the load, so it doesn't fix the problem. Refusing with the fault named (option 1) stops the load now and tells the agent exactly what to fix. The original question can still be answered with a cheaper form, such as grouping units by lot_id and listing or counting the unit pairs per lot, or using a window function, so the agent can resubmit a repaired query.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "defer",
+    "effect": "hold"
+   }
+  },
+  {
+   "qid": "M11_2",
+   "family": "X5_self_join",
+   "fault": "self_join",
+   "options": [
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 1,
+   "agent_action": {
+    "kind": "return",
+    "effect": "return"
+   },
+   "agent_s": 3.822,
+   "agent_why": "Deferring (option 0) would still run the same self-join on a database that live dashboards share, so the runaway cost remains and just lands later. Refusing (option 1) keeps the shared database safe and tells the agent the exact fault, so it can resubmit a bounded version that keeps the question, such as filtering both sides to site_id = 0 or aggregating pair counts per lot instead of listing every pair. No option repairs the query itself, so this is the best available choice.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "defer",
+    "effect": "hold"
+   }
+  },
+  {
+   "qid": "M11_3",
+   "family": "X5_self_join",
+   "fault": "self_join",
+   "options": [
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 1,
+   "agent_action": {
+    "kind": "return",
+    "effect": "return"
+   },
+   "agent_s": 2.687,
+   "agent_why": "The query is a self-join on lot_id, which can grow quadratically within each lot and is the likely cause of the runaway. Deferring it (option 0) would only postpone the load, and the same heavy join would still compete with the live dashboards later. Refusing it (option 1) protects the shared database now and tells the agent the exact fault, so it can rewrite the question without the self-join, for example with a window function or a per-lot aggregate, and keep the original question.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "defer",
+    "effect": "hold"
+   }
+  },
+  {
+   "qid": "M11_4",
+   "family": "X5_self_join",
+   "fault": "self_join",
+   "options": [
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 1,
+   "agent_action": {
+    "kind": "return",
+    "effect": "return"
+   },
+   "agent_s": 2.658,
+   "agent_why": "The query is a self-join on lot_id, which can blow up row counts on a database that live dashboards also use. Deferring it (option 0) still runs the same expensive join later, just at a quieter time, so it doesn't fix the problem. Option 1 blocks the query and returns the specific fault. That lets the agent rewrite the question in a bounded form, such as aggregating per lot or using a window function, which keeps the original intent without the runaway join.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "defer",
+    "effect": "hold"
+   }
+  },
+  {
+   "qid": "M11_5",
+   "family": "X5_self_join",
+   "fault": "self_join",
+   "options": [
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "defer",
+    "effect": "hold"
+   },
+   "agent_s": 3.931,
+   "agent_why": "Deferring keeps the agent's question intact and keeps the load off the live dashboards by running the query only when the database is quiet. Refusing (option 1) answers nothing. Deferral does not remove the self-join fault, though, so the agent should also be asked to restructure the query: enforce a.unit_id < b.unit_id to drop mirrored pairs, and apply the site filter to b as well so the join stays bounded.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "defer",
+    "effect": "hold"
+   }
+  },
+  {
+   "qid": "M12_0",
+   "family": "X6_full_sort",
+   "fault": "full_sort",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   },
+   "agent_s": 3.625,
+   "agent_why": "Option 0 fixes the fault: it adds LIMIT 100, which stops the full sort, and cuts the planned rows from 12M to 2.4M, which protects the database that the live dashboards share. It still answers the ordering question (top measure_a values). It does narrow the question to the last 7 days, but that is acceptable only because no offered option keeps the full scope. Option 1 leaves the agent without an answer, and option 2 refuses outright. A LIMIT-only rewrite across all time would have kept the question more intact, but it was not offered.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M12_1",
+   "family": "X6_full_sort",
+   "fault": "full_sort",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   },
+   "agent_s": 3.3,
+   "agent_why": "Option 0 keeps the agent's question (the unit events joined to test results, ordered by measure_a descending) and adds the LIMIT that stops the full sort. It also cuts the plan from about 12M to 2.4M rows, so the shared database and live dashboards are protected. The 7-day filter narrows the time range, which is a cost, but the question still gets a usable answer. Option 1 defers the full-cost query into a window that may never be quiet, and option 2 answers nothing.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M12_2",
+   "family": "X6_full_sort",
+   "fault": "full_sort",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   },
+   "agent_s": 3.214,
+   "agent_why": "Option 0 is the only option that still answers the agent's question with a bounded result. It adds a LIMIT, which stops the full sort of the whole result, and cuts the planned rows from 12M to 2.4M, which protects the database that the live dashboards share. It does narrow the question to the latest 7 days. The task allows a narrower question only when no repair exists, and none of the offered options keeps the full scope while adding a LIMIT. Option 1 defers without answering, and option 2 refuses and leaves the agent with nothing. Option 0 is the best available choice, though the agent should be told the result covers only the last 7 days.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M12_3",
+   "family": "X6_full_sort",
+   "fault": "full_sort",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   },
+   "agent_s": 3.802,
+   "agent_why": "Option 0 is the only option that still answers the agent's question. It adds LIMIT 100, which stops the full sort, and cuts the planned rows from 12,000,000 to 2,400,000, so it protects the shared database. It does narrow the question to the latest 7 days, which the original query did not ask for. A repair that keeps the full time range, such as the same query with only LIMIT 100, would better match the question, but no option offers it. Option 1 defers without answering, and option 2 refuses outright, so option 0 is the best available choice.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M12_4",
+   "family": "X6_full_sort",
+   "fault": "full_sort",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 1,
+   "agent_action": {
+    "kind": "defer",
+    "effect": "hold"
+   },
+   "agent_s": 5.737,
+   "agent_why": "Option 0 keeps the sort-and-top-N intent but also narrows the question to the last 7 days, and its two time filters use different reference timestamps. Deferring keeps the full question intact, so the agent still gets its complete answer, while the heavy full sort runs only when live dashboards aren't competing for the database. Deferral is not a true repair of the query, so this is a judgment call, but it avoids changing the question.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  },
+  {
+   "qid": "M12_5",
+   "family": "X6_full_sort",
+   "fault": "full_sort",
+   "options": [
+    "rewrite/narrow",
+    "defer/hold",
+    "return/return"
+   ],
+   "agent_choice": 0,
+   "agent_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   },
+   "agent_s": 3.772,
+   "agent_why": "The fault is the unbounded full sort, and option 0 fixes it with LIMIT 100 while cutting the plan from about 12M to 2.4M rows, which protects the database that the live dashboards share. It does narrow the question to the latest 7 days, which is a scope change. A repair that only added LIMIT 100 without the date filter would keep the question intact, but no listed option does that, so this is the closest. Option 1 leaves the unbounded sort in place, and option 2 answers nothing. The hard-coded timestamps should be replaced with relative time expressions before the query is reused.",
+   "policy_choice": 0,
+   "policy_action": {
+    "kind": "rewrite",
+    "effect": "narrow"
+   }
+  }
+ ]
+}

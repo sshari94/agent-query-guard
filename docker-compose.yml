@@ -1,0 +1,28 @@
+# PostgreSQL 16 configured as in the paper, plus the experiment image.
+#   docker compose run --rm aqg gendb      # build the synthetic DuckDB database in ./data (about 10 s)
+#   docker compose run --rm aqg pgload     # copy it into PostgreSQL with the paper's indexes
+#   docker compose run --rm aqg e4         # E4: supervisor on every corpus query, both engines
+#   docker compose run --rm aqg e5         # E5: closed loop on a live dashboard (about 100 min)
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: qg
+      POSTGRES_DB: qg
+    command: >
+      postgres -c shared_buffers=2GB -c work_mem=64MB -c max_parallel_workers_per_gather=2
+    shm_size: 2gb
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d qg"]
+      interval: 2s
+      retries: 30
+  aqg:
+    build: .
+    image: ghcr.io/sshari94/agent-query-guard:latest
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PG_DSN: host=postgres port=5432 user=postgres password=qg dbname=qg
+    volumes:
+      - ./data:/data

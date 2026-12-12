@@ -112,3 +112,15 @@ def test_repair_loop_is_throttled(factory):
 def test_policy_violation_is_refused(factory):
     o = sup(factory).handle("DELETE FROM units")
     assert o.diagnosis.fault == "policy_violation" and o.status == "refused"
+
+
+def test_window_respects_existing_time_filter(factory):
+    s = sup(factory)
+    old_day = (
+        "SELECT a.station_id, count(*) FROM test_results a JOIN test_results b "
+        "ON a.station_id = b.station_id AND b.ts BETWEEN a.ts AND a.ts + INTERVAL 1 HOUR "
+        "WHERE a.ts < TIMESTAMP '2026-01-02' GROUP BY 1"
+    )
+    assert s._add_window(old_day) is None  # never contradict the question's own window
+    assert s._add_window("SELECT * FROM units WHERE created_ts > TIMESTAMP '2026-01-01'") is None
+    assert "created_ts >=" in s._add_window("SELECT site_id, count(*) FROM units GROUP BY 1")

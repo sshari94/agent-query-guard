@@ -658,8 +658,14 @@ class Supervisor:
             for a, t in aliases.items()
             if t in self.graph.time_columns and t in (self.guard.policy.large_tables or set(aliases.values()))
         ]
-        if not large:
-            return None
+        # A question that already constrains a time column (in WHERE or in a join condition,
+        # e.g. b.ts BETWEEN a.ts AND ...) has its own window. Anchoring another one at the latest
+        # timestamp could contradict it and return an empty answer, so we do not narrow it.
+        tcols = set(self.graph.time_columns.values())
+        conds = [sel.args.get("where")] + [j.args.get("on") for j in sel.args.get("joins") or []]
+        for cond in conds:
+            if cond is not None and any(c.name in tcols for c in cond.find_all(exp.Column)):
+                return None
         n, unit = self.narrow_window.split()
         for a in dict.fromkeys(large):
             t = aliases[a]
