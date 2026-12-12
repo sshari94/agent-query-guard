@@ -14,8 +14,8 @@ case "$cmd" in
                --labels ../../pvldb2027/results/e1_ground_truth.json.gz --out /data/e4_duck.json && \
              python e4_supervisor.py --engine postgres --dsn "$PG_DSN" --threshold 2000000 \
                --labels ../../pvldb2027/results/e1_pg_ground_truth.json.gz --out /data/e4_pg.json ;;
-  e5)        cd /app/experiments/is2027/code && DB_DIR=/data exec sh run_e5.sh "$@" ;;
-  analyze)   cd /app/experiments/is2027/code && exec python analyze_is.py ../results /data "$@" ;;
+  e5)        cd /app/experiments/is2027/code && DB_DIR=/data OUT=/data exec bash run_e5.sh "$@" ;;
+  analyze)   cd /app/experiments/is2027/code && exec python analyze_is.py "${RES:-../results}" /data "$@" ;;
   mcp)       exec agent-query-guard mcp "$@" ;;
   shell)     exec /bin/sh "$@" ;;
   *)         exec "$cmd" "$@" ;;
