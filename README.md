@@ -66,6 +66,61 @@ else:
 
 Use `guard.check(sql)` to get the decision without running anything.
 
+## Close the loop: diagnose, propose, approve, act
+
+A refusal protects the database but leaves the question unanswered. The supervisor turns a
+stopped query into a decision:
+
+1. **Diagnose**: runaway or good, and which fault: missing or wrong join key, self-join,
+   missing time filter, unbounded result, full sort, overrun, repair loop, policy violation.
+2. **Propose**: ranked counter-actions, each re-checked by the guard before it is offered:
+   repair the join key, narrow to the latest days or the first rows, throttle the session,
+   defer the query, or hand the reason back to the agent.
+3. **Approve**: a policy, a person (any callback: console, chat, ticket) or a supervisor agent
+   (any LLM) picks one option or refuses all.
+4. **Act**: run the rewrite under the same limits, throttle, defer, or refuse with a reason.
+
+```python
+from query_guard.supervisor import JoinGraph, PolicyApprover, Supervisor, console_approver
+
+graph = JoinGraph.from_pairs(["units.lot_id = lots.lot_id", "tests.unit_id = units.unit_id"],
+                             time_columns={"units": "created_ts", "tests": "ts"})
+sup = Supervisor(guard, graph, PolicyApprover())       # repairs and holds automatically
+# sup = Supervisor(guard, graph, console_approver())   # a person approves each proposal
+outcome = sup.handle(agent_sql, session=conversation_id)
+outcome.status       # ok | repaired | narrowed | throttled | deferred | refused
+outcome.final_sql    # what actually ran
+outcome.message()    # what to tell the agent
+```
+
+`JoinGraph.infer(columns, row_counts)` builds the graph from column names (`units.lot_id`
+refers to `lots`). `AgentApprover(complete)` lets a language model act as the supervisor:
+pass any function that sends a prompt and returns the reply. Try it:
+
+```text
+$ python examples/supervisor_demo.py
+good question               ok                                 rows=3
+forgot the join condition   repaired  missing_join_predicate   rows=400
+                            ran: SELECT u.unit_id, t.measure FROM units AS u JOIN tests AS t ON u.unit_id = t.unit_id WHERE u.lot_id = 42
+joined on the wrong key     repaired  wrong_join_key           rows=1000
+                            ran: SELECT u.unit_id, l.supplier_id FROM units AS u JOIN lots AS l ON u.lot_id = l.lot_id
+every row                   narrowed  unbounded_result         rows=20
+                            ran: SELECT * FROM tests LIMIT 20
+```
+
+Add `--ask` to approve each proposal yourself.
+
+## Run it with Docker
+
+```bash
+docker run --rm ghcr.io/sshari94/agent-query-guard              # the closed-loop demo
+docker run --rm -it ghcr.io/sshari94/agent-query-guard demo --ask
+docker build -t agent-query-guard .                              # or build it yourself
+```
+
+`docker-compose.yml` adds PostgreSQL 16 configured as in the paper and reproduces the
+experiments in `experiments/` (`gendb`, `pgload`, `e4`, `e5`, `analyze`).
+
 ## Use it as an MCP server
 
 Give any MCP-capable agent a guarded database instead of a raw connection:
@@ -144,7 +199,6 @@ statements) changed no admission decision on that corpus.
 
 - Snowflake and BigQuery backends (BigQuery dry-run bytes, Snowflake `EXPLAIN`)
 - Per-user and per-team budgets shared across processes (Redis)
-- Suggested rewrites in refusals (add a filter on the partition column, aggregate first)
 - A public benchmark of agent-generated queries labelled harmful or harmless
 
 Contributions are welcome. Please open an issue first for anything large.

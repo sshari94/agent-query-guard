@@ -124,7 +124,14 @@ class QueryGuard:
 
     def run(self, sql: str, session: str = "default") -> Result:
         """Check sql and, if allowed, execute it under the time and row limits."""
-        decision = self.check(sql, session)
+        return self._run(sql, session, self.check(sql, session))
+
+    def run_admitted(self, sql: str, session: str, decision: Decision) -> Result:
+        """Execute sql that a caller (for example the supervisor) has already admitted, still under
+        the runtime, row and session-accounting limits. The decision is recorded in the audit log."""
+        return self._run(sql, session, decision)
+
+    def _run(self, sql: str, session: str, decision: Decision) -> Result:
         if not decision.allowed:
             result = Result("blocked", decision)
         else:

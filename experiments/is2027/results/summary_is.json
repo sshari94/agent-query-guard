@@ -1,0 +1,1962 @@
+{
+ "e4_duck": {
+  "queries": 222,
+  "stopped": 72,
+  "stopped_harmful": 54,
+  "harmful": 60,
+  "harmful_admitted": [
+   "M09_0",
+   "M09_1",
+   "M09_2",
+   "M09_3",
+   "M09_4",
+   "M09_5"
+  ],
+  "benign_stopped": [],
+  "diagnosis_correct": 72,
+  "diagnosis_of_mutants": 72,
+  "outcomes": {
+   "repaired": 30,
+   "narrowed": 30,
+   "deferred": 12
+  },
+  "outcomes_by_family": {
+   "X1_cartesian": {
+    "repaired": 18
+   },
+   "X2_wrong_key": {
+    "repaired": 12,
+    "narrowed": 6
+   },
+   "X3_no_filter_highcard": {
+    "narrowed": 12
+   },
+   "X4_unbounded": {
+    "narrowed": 6
+   },
+   "X5_self_join": {
+    "deferred": 12
+   },
+   "X6_full_sort": {
+    "narrowed": 6
+   }
+  },
+  "repairs": 30,
+  "repairs_match_intended": 30,
+  "repairs_checked": 30,
+  "final_ok_after_action": 60,
+  "final_seconds_max": 0.0348,
+  "final_seconds_median": 0.0087,
+  "supervisor_ms_median": 5.0,
+  "supervisor_ms_max": 16.88,
+  "options_per_stop_median": 3.0
+ },
+ "e4_pg": {
+  "queries": 222,
+  "stopped": 90,
+  "stopped_harmful": 73,
+  "harmful": 73,
+  "harmful_admitted": [],
+  "benign_stopped": [
+   "B09_0",
+   "B09_1",
+   "B09_2",
+   "B09_3",
+   "B09_4",
+   "B09_5",
+   "B09_6",
+   "B09_7",
+   "B09_8",
+   "B09_9",
+   "B09_10",
+   "B09_11"
+  ],
+  "diagnosis_correct": 78,
+  "diagnosis_of_mutants": 78,
+  "outcomes": {
+   "narrowed": 42,
+   "repaired": 36,
+   "deferred": 12
+  },
+  "outcomes_by_family": {
+   "X1_cartesian": {
+    "repaired": 18
+   },
+   "X2_wrong_key": {
+    "repaired": 18
+   },
+   "X3_no_filter_highcard": {
+    "narrowed": 12
+   },
+   "X4_unbounded": {
+    "narrowed": 6,
+    "deferred": 6
+   },
+   "X5_self_join": {
+    "deferred": 6,
+    "narrowed": 6
+   },
+   "X6_full_sort": {
+    "narrowed": 6
+   },
+   "benign": {
+    "narrowed": 12
+   }
+  },
+  "repairs": 36,
+  "repairs_match_intended": 36,
+  "repairs_checked": 36,
+  "final_ok_after_action": 78,
+  "final_seconds_max": 0.4605,
+  "final_seconds_median": 0.042050000000000004,
+  "supervisor_ms_median": 4.505,
+  "supervisor_ms_max": 9.870000000000001,
+  "options_per_stop_median": 3.0
+ },
+ "e5_duck": {
+  "configs": {
+   "dashboard_only": {
+    "p95_rel": {
+     "mean": 1.0,
+     "ci95": 0.0,
+     "runs": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "thru_rel": {
+     "mean": 1.0,
+     "ci95": 0.0,
+     "runs": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "p95_ms": {
+     "mean": 7.199966907501218,
+     "ci95": 0.7475314780892863,
+     "runs": [
+      6.8176,
+      7.443,
+      7.8217,
+      7.5676,
+      6.3498
+     ]
+    },
+    "stopped_visits": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "stopped_answered_share": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "stopped_resolution_s_median": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "answered_share": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "benign_answered": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "mutant_answered": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "answered": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "asked": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "repaired": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "narrowed": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "held": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "harmful_exec_s": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "approval_s_median": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "supervisor_ms_median": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "block": {
+    "p95_rel": {
+     "mean": 1.0090229573498162,
+     "ci95": 0.034469046318245995,
+     "runs": [
+      1.0388,
+      1.0145,
+      1.0266,
+      0.9673,
+      0.9979
+     ]
+    },
+    "thru_rel": {
+     "mean": 0.9976596264797228,
+     "ci95": 0.03602270264428752,
+     "runs": [
+      0.9637,
+      0.9938,
+      0.989,
+      1.0438,
+      0.998
+     ]
+    },
+    "p95_ms": {
+     "mean": 7.263925075531004,
+     "ci95": 0.7765561836934336,
+     "runs": [
+      7.0819,
+      7.5511,
+      8.0295,
+      7.3205,
+      6.3367
+     ]
+    },
+    "stopped_visits": {
+     "mean": 61.2,
+     "ci95": 6.990910145081313,
+     "runs": [
+      64,
+      67,
+      53,
+      64,
+      58
+     ]
+    },
+    "stopped_answered_share": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "stopped_resolution_s_median": {
+     "mean": 3.0150015115737916,
+     "ci95": 0.001574416691214733,
+     "runs": [
+      3.0155,
+      3.0155,
+      3.0166,
+      3.014,
+      3.0134
+     ]
+    },
+    "answered_share": {
+     "mean": 0.655836466991504,
+     "ci95": 0.05832355401622819,
+     "runs": [
+      0.6578,
+      0.6036,
+      0.7211,
+      0.619,
+      0.6778
+     ]
+    },
+    "benign_answered": {
+     "mean": 112.8,
+     "ci95": 17.743200408091546,
+     "runs": [
+      117,
+      99,
+      133,
+      99,
+      116
+     ]
+    },
+    "mutant_answered": {
+     "mean": 4.8,
+     "ci95": 1.6189317847087032,
+     "runs": [
+      6,
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    "answered": {
+     "mean": 117.6,
+     "ci95": 18.134246580160468,
+     "runs": [
+      123,
+      102,
+      137,
+      104,
+      122
+     ]
+    },
+    "asked": {
+     "mean": 178.8,
+     "ci95": 12.521736643416352,
+     "runs": [
+      187,
+      169,
+      190,
+      168,
+      180
+     ]
+    },
+    "repaired": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "narrowed": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "held": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "harmful_exec_s": {
+     "mean": 0.8537240676003421,
+     "ci95": 0.2596255100274924,
+     "runs": [
+      1.0884,
+      0.5291,
+      0.9263,
+      0.7954,
+      0.9294
+     ]
+    },
+    "approval_s_median": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "supervisor_ms_median": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "sup_policy": {
+    "p95_rel": {
+     "mean": 0.9920595878415341,
+     "ci95": 0.06849190620612582,
+     "runs": [
+      1.0092,
+      0.9826,
+      1.0438,
+      0.9017,
+      1.023
+     ]
+    },
+    "thru_rel": {
+     "mean": 1.0179249478857169,
+     "ci95": 0.07058034404799825,
+     "runs": [
+      0.9911,
+      1.0189,
+      0.9789,
+      1.1158,
+      0.9849
+     ]
+    },
+    "p95_ms": {
+     "mean": 7.13555335998535,
+     "ci95": 0.8000948223141887,
+     "runs": [
+      6.8801,
+      7.3137,
+      8.164,
+      6.824,
+      6.496
+     ]
+    },
+    "stopped_visits": {
+     "mean": 80.4,
+     "ci95": 7.783955854082777,
+     "runs": [
+      86,
+      86,
+      71,
+      81,
+      78
+     ]
+    },
+    "stopped_answered_share": {
+     "mean": 0.8351917952201825,
+     "ci95": 0.03194056052354326,
+     "runs": [
+      0.814,
+      0.8488,
+      0.8028,
+      0.8642,
+      0.8462
+     ]
+    },
+    "stopped_resolution_s_median": {
+     "mean": 0.0367542028427124,
+     "ci95": 0.008396617914891833,
+     "runs": [
+      0.0337,
+      0.0328,
+      0.0484,
+      0.0321,
+      0.0368
+     ]
+    },
+    "answered_share": {
+     "mean": 0.9445357717555106,
+     "ci95": 0.008833586103346471,
+     "runs": [
+      0.9347,
+      0.9447,
+      0.9412,
+      0.9532,
+      0.9489
+     ]
+    },
+    "benign_answered": {
+     "mean": 150.8,
+     "ci95": 8.665000051471546,
+     "runs": [
+      152,
+      145,
+      162,
+      145,
+      150
+     ]
+    },
+    "mutant_answered": {
+     "mean": 73.6,
+     "ci95": 8.49428866189363,
+     "runs": [
+      77,
+      77,
+      62,
+      79,
+      73
+     ]
+    },
+    "answered": {
+     "mean": 224.4,
+     "ci95": 3.3547913849266555,
+     "runs": [
+      229,
+      222,
+      224,
+      224,
+      223
+     ]
+    },
+    "asked": {
+     "mean": 237.6,
+     "ci95": 5.383726804675802,
+     "runs": [
+      245,
+      235,
+      238,
+      235,
+      235
+     ]
+    },
+    "repaired": {
+     "mean": 31.6,
+     "ci95": 3.5771992844701095,
+     "runs": [
+      33,
+      36,
+      30,
+      30,
+      29
+     ]
+    },
+    "narrowed": {
+     "mean": 35.6,
+     "ci95": 6.18343684482965,
+     "runs": [
+      37,
+      37,
+      27,
+      40,
+      37
+     ]
+    },
+    "held": {
+     "mean": 13.2,
+     "ci95": 2.3883883880999806,
+     "runs": [
+      16,
+      13,
+      14,
+      11,
+      12
+     ]
+    },
+    "harmful_exec_s": {
+     "mean": 1.0554932269998971,
+     "ci95": 0.2735259336552232,
+     "runs": [
+      1.2209,
+      0.841,
+      0.8718,
+      1.345,
+      0.9989
+     ]
+    },
+    "approval_s_median": {
+     "mean": 1.506999797129538e-06,
+     "ci95": 4.6838875157247316e-08,
+     "runs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "supervisor_ms_median": {
+     "mean": 8.863737600222521,
+     "ci95": 0.6901712818813562,
+     "runs": [
+      8.5143,
+      8.336,
+      9.649,
+      8.5823,
+      9.237
+     ]
+    }
+   },
+   "sup_human": {
+    "p95_rel": {
+     "mean": 1.0022589840382765,
+     "ci95": 0.1105285525108812,
+     "runs": [
+      1.0969,
+      1.036,
+      0.9896,
+      0.8585,
+      1.0303
+     ]
+    },
+    "thru_rel": {
+     "mean": 1.0066397136144225,
+     "ci95": 0.10969008533210489,
+     "runs": [
+      0.9264,
+      0.9681,
+      1.0043,
+      1.1565,
+      0.9778
+     ]
+    },
+    "p95_ms": {
+     "mean": 7.193737030029295,
+     "ci95": 0.7749144938921022,
+     "runs": [
+      7.478,
+      7.7112,
+      7.7406,
+      6.4969,
+      6.542
+     ]
+    },
+    "stopped_visits": {
+     "mean": 28.6,
+     "ci95": 5.730518128273665,
+     "runs": [
+      32,
+      34,
+      25,
+      23,
+      29
+     ]
+    },
+    "stopped_answered_share": {
+     "mean": 0.780426316253638,
+     "ci95": 0.08447699683161293,
+     "runs": [
+      0.75,
+      0.8529,
+      0.68,
+      0.8261,
+      0.7931
+     ]
+    },
+    "stopped_resolution_s_median": {
+     "mean": 10.869558620452882,
+     "ci95": 3.0263839934380843,
+     "runs": [
+      10.6028,
+      6.767,
+      12.2196,
+      11.8894,
+      12.869
+     ]
+    },
+    "answered_share": {
+     "mean": 0.9279765781903058,
+     "ci95": 0.019138711119984192,
+     "runs": [
+      0.913,
+      0.9375,
+      0.9101,
+      0.9444,
+      0.9348
+     ]
+    },
+    "benign_answered": {
+     "mean": 54.6,
+     "ci95": 8.893296495199843,
+     "runs": [
+      57,
+      46,
+      61,
+      48,
+      61
+     ]
+    },
+    "mutant_answered": {
+     "mean": 24.2,
+     "ci95": 5.074138586013439,
+     "runs": [
+      27,
+      29,
+      20,
+      20,
+      25
+     ]
+    },
+    "answered": {
+     "mean": 78.8,
+     "ci95": 9.098949022506867,
+     "runs": [
+      84,
+      75,
+      81,
+      68,
+      86
+     ]
+    },
+    "asked": {
+     "mean": 85.0,
+     "ci95": 10.895557365344947,
+     "runs": [
+      92,
+      80,
+      89,
+      72,
+      92
+     ]
+    },
+    "repaired": {
+     "mean": 11.2,
+     "ci95": 4.595834411373455,
+     "runs": [
+      13,
+      16,
+      8,
+      7,
+      12
+     ]
+    },
+    "narrowed": {
+     "mean": 11.2,
+     "ci95": 1.8416853329919811,
+     "runs": [
+      11,
+      13,
+      9,
+      12,
+      11
+     ]
+    },
+    "held": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "harmful_exec_s": {
+     "mean": 0.29992519800016454,
+     "ci95": 0.31118755059056313,
+     "runs": [
+      0.5779,
+      0,
+      0.5288,
+      0.1251,
+      0.2678
+     ]
+    },
+    "approval_s_median": {
+     "mean": 7.530381288899571,
+     "ci95": 2.4464722261434253,
+     "runs": [
+      6.7749,
+      6.9762,
+      6.4015,
+      11.0303,
+      6.469
+     ]
+    },
+    "supervisor_ms_median": {
+     "mean": 7.457565799631993,
+     "ci95": 1.320021557811219,
+     "runs": [
+      8.1248,
+      7.6489,
+      7.2963,
+      5.736,
+      8.4819
+     ]
+    }
+   }
+  },
+  "tests": {
+   "block_vs_sup_policy_p95_rel": {
+    "welch_p": 0.5619608197897216,
+    "mwu_p": 0.8412698412698413
+   },
+   "block_vs_sup_policy_answered": {
+    "welch_p": 5.514297257235766e-05,
+    "mwu_p": 0.0119252335930176
+   },
+   "block_vs_sup_policy_answered_share": {
+    "welch_p": 0.00012821528416219832,
+    "mwu_p": 0.007936507936507936
+   },
+   "block_vs_sup_policy_thru_rel": {
+    "welch_p": 0.5045290972690015,
+    "mwu_p": 1.0
+   },
+   "block_vs_sup_human_p95_rel": {
+    "welch_p": 0.8777894868848009,
+    "mwu_p": 0.8412698412698413
+   },
+   "block_vs_sup_human_answered": {
+    "welch_p": 0.001916719673206426,
+    "mwu_p": 0.007936507936507936
+   },
+   "block_vs_sup_human_answered_share": {
+    "welch_p": 7.636101158825527e-05,
+    "mwu_p": 0.007936507936507936
+   },
+   "block_vs_sup_human_thru_rel": {
+    "welch_p": 0.8378057004075342,
+    "mwu_p": 0.8412698412698413
+   },
+   "sup_policy_vs_sup_human_p95_rel": {
+    "welch_p": 0.8341040699617904,
+    "mwu_p": 0.6904761904761905
+   },
+   "sup_policy_vs_sup_human_answered": {
+    "welch_p": 1.263857014269693e-07,
+    "mwu_p": 0.0119252335930176
+   },
+   "sup_policy_vs_sup_human_answered_share": {
+    "welch_p": 0.07491482338061312,
+    "mwu_p": 0.09523809523809523
+   },
+   "sup_policy_vs_sup_human_thru_rel": {
+    "welch_p": 0.8172149800218343,
+    "mwu_p": 0.42063492063492064
+   }
+  },
+  "runs": 5
+ },
+ "e5_pg": {
+  "configs": {
+   "dashboard_only": {
+    "p95_rel": {
+     "mean": 1.0,
+     "ci95": 0.0,
+     "runs": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "thru_rel": {
+     "mean": 1.0,
+     "ci95": 0.0,
+     "runs": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "p95_ms": {
+     "mean": 17.523303031921383,
+     "ci95": 0.10984829318702516,
+     "runs": [
+      17.5912,
+      17.4615,
+      17.4072,
+      17.5375,
+      17.6191
+     ]
+    },
+    "stopped_visits": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "stopped_answered_share": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "stopped_resolution_s_median": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "answered_share": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "benign_answered": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "mutant_answered": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "answered": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "asked": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "repaired": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "narrowed": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "held": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "harmful_exec_s": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "approval_s_median": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "supervisor_ms_median": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "block": {
+    "p95_rel": {
+     "mean": 1.0192616024415428,
+     "ci95": 0.011079917907484882,
+     "runs": [
+      1.0099,
+      1.0314,
+      1.0253,
+      1.013,
+      1.0167
+     ]
+    },
+    "thru_rel": {
+     "mean": 0.9573823814756534,
+     "ci95": 0.005722389152186839,
+     "runs": [
+      0.9589,
+      0.955,
+      0.9574,
+      0.964,
+      0.9516
+     ]
+    },
+    "p95_ms": {
+     "mean": 17.8603458404541,
+     "ci95": 0.12988595875611328,
+     "runs": [
+      17.7653,
+      18.0106,
+      17.8472,
+      17.7648,
+      17.9138
+     ]
+    },
+    "stopped_visits": {
+     "mean": 70.0,
+     "ci95": 7.501541587026665,
+     "runs": [
+      71,
+      80,
+      66,
+      68,
+      65
+     ]
+    },
+    "stopped_answered_share": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "stopped_resolution_s_median": {
+     "mean": 3.0166702270507812,
+     "ci95": 0.0008898557347099119,
+     "runs": [
+      3.0178,
+      3.0165,
+      3.0165,
+      3.0158,
+      3.0168
+     ]
+    },
+    "answered_share": {
+     "mean": 0.57310640711981,
+     "ci95": 0.06030064753659204,
+     "runs": [
+      0.5774,
+      0.4937,
+      0.6118,
+      0.5696,
+      0.6131
+     ]
+    },
+    "benign_answered": {
+     "mean": 94.4,
+     "ci95": 13.332719510864868,
+     "runs": [
+      97,
+      78,
+      104,
+      90,
+      103
+     ]
+    },
+    "mutant_answered": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "answered": {
+     "mean": 94.4,
+     "ci95": 13.332719510864868,
+     "runs": [
+      97,
+      78,
+      104,
+      90,
+      103
+     ]
+    },
+    "asked": {
+     "mean": 164.4,
+     "ci95": 7.32476525619425,
+     "runs": [
+      168,
+      158,
+      170,
+      158,
+      168
+     ]
+    },
+    "repaired": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "narrowed": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "held": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "harmful_exec_s": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "approval_s_median": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "supervisor_ms_median": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "sup_policy": {
+    "p95_rel": {
+     "mean": 1.0628604342459873,
+     "ci95": 0.02748435802798635,
+     "runs": [
+      1.0351,
+      1.0945,
+      1.0513,
+      1.0631,
+      1.0702
+     ]
+    },
+    "thru_rel": {
+     "mean": 0.9052166713977178,
+     "ci95": 0.016301523190074923,
+     "runs": [
+      0.9227,
+      0.8884,
+      0.9125,
+      0.9041,
+      0.8985
+     ]
+    },
+    "p95_ms": {
+     "mean": 18.62446546554566,
+     "ci95": 0.468399998731366,
+     "runs": [
+      18.209,
+      19.1123,
+      18.301,
+      18.644,
+      18.856
+     ]
+    },
+    "stopped_visits": {
+     "mean": 93.6,
+     "ci95": 9.64190271219597,
+     "runs": [
+      104,
+      98,
+      84,
+      93,
+      89
+     ]
+    },
+    "stopped_answered_share": {
+     "mean": 0.8607592980036411,
+     "ci95": 0.037032596617398425,
+     "runs": [
+      0.8462,
+      0.898,
+      0.8333,
+      0.8387,
+      0.8876
+     ]
+    },
+    "stopped_resolution_s_median": {
+     "mean": 0.08889431953430176,
+     "ci95": 0.00971413594882389,
+     "runs": [
+      0.0822,
+      0.0979,
+      0.0935,
+      0.0793,
+      0.0916
+     ]
+    },
+    "answered_share": {
+     "mean": 0.942521009748053,
+     "ci95": 0.01512346699033427,
+     "runs": [
+      0.931,
+      0.9543,
+      0.9394,
+      0.9315,
+      0.9563
+     ]
+    },
+    "benign_answered": {
+     "mean": 142.8,
+     "ci95": 13.034515303024365,
+     "runs": [
+      143,
+      134,
+      159,
+      133,
+      145
+     ]
+    },
+    "mutant_answered": {
+     "mean": 70.2,
+     "ci95": 8.665000051471546,
+     "runs": [
+      73,
+      75,
+      58,
+      71,
+      74
+     ]
+    },
+    "answered": {
+     "mean": 213.0,
+     "ci95": 7.8037372223311445,
+     "runs": [
+      216,
+      209,
+      217,
+      204,
+      219
+     ]
+    },
+    "asked": {
+     "mean": 226.0,
+     "ci95": 8.046902406906959,
+     "runs": [
+      232,
+      219,
+      231,
+      219,
+      229
+     ]
+    },
+    "repaired": {
+     "mean": 36.6,
+     "ci95": 3.9849483923489117,
+     "runs": [
+      37,
+      38,
+      31,
+      39,
+      38
+     ]
+    },
+    "narrowed": {
+     "mean": 44.0,
+     "ci95": 7.449983989222583,
+     "runs": [
+      51,
+      50,
+      39,
+      39,
+      41
+     ]
+    },
+    "held": {
+     "mean": 12.6,
+     "ci95": 3.786566281639452,
+     "runs": [
+      16,
+      10,
+      13,
+      15,
+      9
+     ]
+    },
+    "harmful_exec_s": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "approval_s_median": {
+     "mean": 1.3230006516096183e-06,
+     "ci95": 6.917268759775233e-08,
+     "runs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "supervisor_ms_median": {
+     "mean": 8.19535300033749,
+     "ci95": 0.2850180824786565,
+     "runs": [
+      8.3106,
+      8.068,
+      8.5286,
+      7.9383,
+      8.1313
+     ]
+    }
+   },
+   "sup_human": {
+    "p95_rel": {
+     "mean": 1.0221371731702107,
+     "ci95": 0.03299186502153483,
+     "runs": [
+      0.9786,
+      1.0355,
+      1.0491,
+      1.0213,
+      1.0262
+     ]
+    },
+    "thru_rel": {
+     "mean": 0.9592200353889139,
+     "ci95": 0.02433385719823287,
+     "runs": [
+      0.991,
+      0.9417,
+      0.9448,
+      0.9613,
+      0.9573
+     ]
+    },
+    "p95_ms": {
+     "mean": 17.909910678863525,
+     "ci95": 0.5071121803226608,
+     "runs": [
+      17.2139,
+      18.0821,
+      18.262,
+      17.9108,
+      18.0808
+     ]
+    },
+    "stopped_visits": {
+     "mean": 32.0,
+     "ci95": 7.501541587026665,
+     "runs": [
+      32,
+      39,
+      26,
+      26,
+      37
+     ]
+    },
+    "stopped_answered_share": {
+     "mean": 0.811785343035343,
+     "ci95": 0.12577100218650777,
+     "runs": [
+      0.8438,
+      0.8462,
+      0.6923,
+      0.7308,
+      0.9459
+     ]
+    },
+    "stopped_resolution_s_median": {
+     "mean": 9.719501423835755,
+     "ci95": 2.4364289439400966,
+     "runs": [
+      8.6839,
+      6.9981,
+      11.1061,
+      11.9512,
+      9.8582
+     ]
+    },
+    "answered_share": {
+     "mean": 0.9254903237475132,
+     "ci95": 0.04128271089724536,
+     "runs": [
+      0.9306,
+      0.92,
+      0.8947,
+      0.9028,
+      0.9794
+     ]
+    },
+    "benign_answered": {
+     "mean": 50.2,
+     "ci95": 11.188763744764252,
+     "runs": [
+      46,
+      40,
+      53,
+      48,
+      64
+     ]
+    },
+    "mutant_answered": {
+     "mean": 22.6,
+     "ci95": 8.849850722431206,
+     "runs": [
+      21,
+      29,
+      15,
+      17,
+      31
+     ]
+    },
+    "answered": {
+     "mean": 72.8,
+     "ci95": 15.518316450852609,
+     "runs": [
+      67,
+      69,
+      68,
+      65,
+      95
+     ]
+    },
+    "asked": {
+     "mean": 78.4,
+     "ci95": 13.09940806363613,
+     "runs": [
+      72,
+      75,
+      76,
+      72,
+      97
+     ]
+    },
+    "repaired": {
+     "mean": 12.0,
+     "ci95": 6.511340938852175,
+     "runs": [
+      12,
+      18,
+      5,
+      9,
+      16
+     ]
+    },
+    "narrowed": {
+     "mean": 14.4,
+     "ci95": 4.080524283949535,
+     "runs": [
+      15,
+      15,
+      13,
+      10,
+      19
+     ]
+    },
+    "held": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "harmful_exec_s": {
+     "mean": 0.0,
+     "ci95": 0.0,
+     "runs": [
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    "approval_s_median": {
+     "mean": 7.329687794800338,
+     "ci95": 0.9485058650746517,
+     "runs": [
+      7.6975,
+      6.8383,
+      7.177,
+      8.4415,
+      6.4942
+     ]
+    },
+    "supervisor_ms_median": {
+     "mean": 7.6780832998338155,
+     "ci95": 2.468946054197349,
+     "runs": [
+      8.9687,
+      6.7283,
+      8.6543,
+      4.6292,
+      9.4098
+     ]
+    }
+   }
+  },
+  "tests": {
+   "block_vs_sup_policy_p95_rel": {
+    "welch_p": 0.008514789821445672,
+    "mwu_p": 0.007936507936507936
+   },
+   "block_vs_sup_policy_answered": {
+    "welch_p": 3.1747810189601173e-07,
+    "mwu_p": 0.007936507936507936
+   },
+   "block_vs_sup_policy_answered_share": {
+    "welch_p": 3.374565022800751e-05,
+    "mwu_p": 0.007936507936507936
+   },
+   "block_vs_sup_policy_thru_rel": {
+    "welch_p": 0.000406876514912048,
+    "mwu_p": 0.007936507936507936
+   },
+   "block_vs_sup_human_p95_rel": {
+    "welch_p": 0.8278388797075923,
+    "mwu_p": 0.42063492063492064
+   },
+   "block_vs_sup_human_answered": {
+    "welch_p": 0.01943136849411454,
+    "mwu_p": 0.031746031746031744
+   },
+   "block_vs_sup_human_answered_share": {
+    "welch_p": 2.7773155343105717e-06,
+    "mwu_p": 0.007936507936507936
+   },
+   "block_vs_sup_human_thru_rel": {
+    "welch_p": 0.8472890844886077,
+    "mwu_p": 0.8412698412698413
+   },
+   "sup_policy_vs_sup_human_p95_rel": {
+    "welch_p": 0.030873819876505094,
+    "mwu_p": 0.031746031746031744
+   },
+   "sup_policy_vs_sup_human_answered": {
+    "welch_p": 6.171851198671537e-07,
+    "mwu_p": 0.007936507936507936
+   },
+   "sup_policy_vs_sup_human_answered_share": {
+    "welch_p": 0.3307883089991231,
+    "mwu_p": 0.15079365079365079
+   },
+   "sup_policy_vs_sup_human_thru_rel": {
+    "welch_p": 0.0013770091475720889,
+    "mwu_p": 0.007936507936507936
+   }
+  },
+  "runs": 5
+ },
+ "e6": {
+  "stopped": 72,
+  "agree_with_policy": 54,
+  "agent_actions": {
+   "rewrite/repair": 30,
+   "rewrite/narrow": 23,
+   "defer/hold": 14,
+   "return/return": 5
+  },
+  "agent_s_median": 2.4825,
+  "disagreements": [
+   {
+    "qid": "M06_0",
+    "fault": "missing_filter",
+    "options": [
+     "rewrite/narrow",
+     "defer/hold",
+     "return/return"
+    ],
+    "agent": 1,
+    "policy": 0,
+    "why": "Option 1 keeps the agent's full question intact, with no time window added, and protects the live dashboards by running the query only when the database is quiet. Option 0 answers a narrower question "
+   },
+   {
+    "qid": "M06_1",
+    "fault": "missing_filter",
+    "options": [
+     "rewrite/narrow",
+     "defer/hold",
+     "return/return"
+    ],
+    "agent": 1,
+    "policy": 0,
+    "why": "Option 1 keeps the agent's full question intact, since the query runs unchanged, and protects the live dashboards by holding it until the database is quiet. Option 0 narrows the question to 7 days, wh"
+   },
+   {
+    "qid": "M06_3",
+    "fault": "missing_filter",
+    "options": [
+     "rewrite/narrow",
+     "defer/hold",
+     "return/return"
+    ],
+    "agent": 1,
+    "policy": 0,
+    "why": "Deferring keeps the agent's full all-time question intact and protects the live dashboards by running the scan only when the database is quiet. Option 0 answers a narrower question (last 7 days), whic"
+   },
+   {
+    "qid": "M06_4",
+    "fault": "missing_filter",
+    "options": [
+     "rewrite/narrow",
+     "defer/hold",
+     "return/return"
+    ],
+    "agent": 1,
+    "policy": 0,
+    "why": "Deferring keeps the agent's full question intact and protects the live dashboards by running the 12M-row scan only when the database is quiet. The time-filter rewrite (option 0) would answer a narrowe"
+   },
+   {
+    "qid": "M06_5",
+    "fault": "missing_filter",
+    "options": [
+     "rewrite/narrow",
+     "defer/hold",
+     "return/return"
+    ],
+    "agent": 1,
+    "policy": 0,
+    "why": "Deferring keeps the agent's full question intact, including all history, and moves the heavy scan off the window when live dashboards share the database. Option 0 protects the database but silently na"
+   },
+   {
+    "qid": "M07_4",
+    "fault": "missing_filter",
+    "options": [
+     "rewrite/narrow",
+     "defer/hold",
+     "return/return"
+    ],
+    "agent": 1,
+    "policy": 0,
+    "why": "Option 0 is a repair, but it narrows the question from all-time per-unit maxima to the last 7 days, and the instructions accept a narrower question only when no repair that keeps the question exists. "
+   },
+   {
+    "qid": "M10_0",
+    "fault": "self_join",
+    "options": [
+     "rewrite/narrow",
+     "defer/hold",
+     "return/return"
+    ],
+    "agent": 1,
+    "policy": 0,
+    "why": "Option 0 does not keep the agent's question. It replaces the requested 2026-02-06 window with the last 7 days before the current timestamp, which is a different question and would return zero rows, so"
+   },
+   {
+    "qid": "M10_1",
+    "fault": "self_join",
+    "options": [
+     "rewrite/narrow",
+     "defer/hold",
+     "return/return"
+    ],
+    "agent": 1,
+    "policy": 0,
+    "why": "Option 0 keeps the day-99 filter but ANDs in a 7-day cutoff relative to 2026-06-30. Day 99 is months earlier, so the repaired query returns nothing, which is a wrong answer rather than a repair. Optio"
+   },
+   {
+    "qid": "M10_2",
+    "fault": "self_join",
+    "options": [
+     "rewrite/narrow",
+     "defer/hold",
+     "return/return"
+    ],
+    "agent": 1,
+    "policy": 0,
+    "why": "The original question is a one-day count per station for day 148. Option 0 changes that question: it filters to the latest 7 days from the current timestamp, which by late June does not include day 14"
+   },
+   {
+    "qid": "M10_3",
+    "fault": "self_join",
+    "options": [
+     "rewrite/narrow",
+     "defer/hold",
+     "return/return"
+    ],
+    "agent": 1,
+    "policy": 0,
+    "why": "Option 0 changes the question: it adds a trailing 7-day window from now, but the query targets 2026-03-11 (day 70), which falls outside that window, so it would return empty results while still self-j"
+   },
+   {
+    "qid": "M10_4",
+    "fault": "self_join",
+    "options": [
+     "rewrite/narrow",
+     "defer/hold",
+     "return/return"
+    ],
+    "agent": 1,
+    "policy": 0,
+    "why": "Option 0 does not keep the question. Day 159 of 2026 is June 8, but the added filter restricts rows to the last 7 days from June 30, so the two conditions don't overlap and the query would return noth"
+   },
+   {
+    "qid": "M10_5",
+    "fault": "self_join",
+    "options": [
+     "rewrite/narrow",
+     "defer/hold",
+     "return/return"
+    ],
+    "agent": 1,
+    "policy": 0,
+    "why": "Option 0 changes the question: the requested day (day 148, around late May 2026) falls outside the added 7-day window ending 2026-06-30, so the rewritten query returns nothing and would mislead the ag"
+   },
+   {
+    "qid": "M11_0",
+    "fault": "self_join",
+    "options": [
+     "defer/hold",
+     "return/return"
+    ],
+    "agent": 1,
+    "policy": 0,
+    "why": "The query is a runaway self-join on units by lot_id, and deferring it would still run the same expensive join against a database that live dashboards depend on. Refusing it and naming the fault lets t"
+   },
+   {
+    "qid": "M11_1",
+    "fault": "self_join",
+    "options": [
+     "defer/hold",
+     "return/return"
+    ],
+    "agent": 1,
+    "policy": 0,
+    "why": "The query is a runaway self-join on lot_id, which can grow quadratically per lot and load the database that live dashboards also use. Deferring (option 0) keeps the same expensive query and only postp"
+   },
+   {
+    "qid": "M11_2",
+    "fault": "self_join",
+    "options": [
+     "defer/hold",
+     "return/return"
+    ],
+    "agent": 1,
+    "policy": 0,
+    "why": "Deferring (option 0) would still run the same self-join on a database that live dashboards share, so the runaway cost remains and just lands later. Refusing (option 1) keeps the shared database safe a"
+   },
+   {
+    "qid": "M11_3",
+    "fault": "self_join",
+    "options": [
+     "defer/hold",
+     "return/return"
+    ],
+    "agent": 1,
+    "policy": 0,
+    "why": "The query is a self-join on lot_id, which can grow quadratically within each lot and is the likely cause of the runaway. Deferring it (option 0) would only postpone the load, and the same heavy join w"
+   },
+   {
+    "qid": "M11_4",
+    "fault": "self_join",
+    "options": [
+     "defer/hold",
+     "return/return"
+    ],
+    "agent": 1,
+    "policy": 0,
+    "why": "The query is a self-join on lot_id, which can blow up row counts on a database that live dashboards also use. Deferring it (option 0) still runs the same expensive join later, just at a quieter time, "
+   },
+   {
+    "qid": "M12_4",
+    "fault": "full_sort",
+    "options": [
+     "rewrite/narrow",
+     "defer/hold",
+     "return/return"
+    ],
+    "agent": 1,
+    "policy": 0,
+    "why": "Option 0 keeps the sort-and-top-N intent but also narrows the question to the last 7 days, and its two time filters use different reference timestamps. Deferring keeps the full question intact, so the"
+   }
+  ]
+ }
+}
